@@ -72,7 +72,7 @@ fi
 
 # Mirror the pinned KernelSU Next submodule integration from Infinity-X.
 # Do not fetch a moving branch head or install SUSFS.
-KSU_NEXT_PIN=d53ccccca7472d793515840f2dc96a184128fc09
+KSU_NEXT_PIN=58e2a62ed633c7f4dc1cfba80c8f8dff36d69252
 echo "Initializing pinned KernelSU Next submodule for Pixel 3 (no SUSFS)"
 git -C kernel/google/msm-4.9 submodule sync -- KernelSU
 git -C kernel/google/msm-4.9 submodule update --init -- KernelSU
@@ -86,6 +86,16 @@ if [[ "$actual_ksu" != "$KSU_NEXT_PIN" ]]; then
     exit 1
 fi
 echo "KernelSU Next pinned revision: $actual_ksu"
+
+# The released KernelSU Next manager v3.4.2 and its bundled ksud speak UAPI 5
+# and refuse to run against a kernel that reports any other UAPI version.
+ksu_uapi=$(sed -n 's/^#define KERNEL_SU_UAPI_VERSION \([0-9][0-9]*\).*/\1/p' \
+    kernel/google/msm-4.9/KernelSU/uapi/supercall.h)
+if [[ "$ksu_uapi" != "5" ]]; then
+    echo "KernelSU Next UAPI is '${ksu_uapi:-unknown}', manager v3.4.2 needs 5" >&2
+    exit 1
+fi
+echo "KernelSU Next UAPI version: $ksu_uapi (matches manager v3.4.2)"
 
 python3 "$SCRIPT_DIR/scripts/prepare-vendor.py" "$TOP"
 # The Pixel 3 kernel cannot mount the Android 17 GMS EROFS APEX. Prepare

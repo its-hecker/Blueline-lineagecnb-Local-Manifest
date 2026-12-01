@@ -16,18 +16,22 @@ It ports the **same non-GKI manual hooks** used by Infinity-X blueline:
 - Kconfig/Makefile integration under `drivers/kernelsu`.
 - Manual syscall, reboot, file, stat, read, UID and input hooks.
 - A real Git submodule at `KernelSU`, pinned to commit
-  `d53ccccca7472d793515840f2dc96a184128fc09` from
-  `its-hecker/KernelSU-Next` (`legacy_blueline_4.9`).
+  `58e2a62ed633c7f4dc1cfba80c8f8dff36d69252` from
+  `its-hecker/KernelSU-Next` (`legacy_blueline_4.9_uapi5`, upstream
+  `legacy` at the v3.4.2 point, UAPI 5).
 - **No SUSFS.** SELinux and the existing Android 17 legacy compatibility pins
   are preserved.
+- The KSU Kbuild compat edits (path_umount, SELinux helpers) are committed in
+  the kernel tree, so the build never rewrites kernel sources.
 
 `build.sh` initializes the pinned submodule before vendor and GApps
 preparation. It verifies that its revision matches the expected commit,
 that `drivers/kernelsu/Kconfig` exists, and that the generated kernel config
 contains both required KSU settings in addition to SELinux.
-The KernelSU manager APK is **not** bundled into the ROM; install a compatible
-manager after testing the ROM if desired. A successful build does not imply
-that root works until verified on-device.
+The KernelSU manager APK is **not** bundled into the ROM; install the
+**KernelSU-Next v3.4.2** manager (UAPI 5) after testing the ROM. Dev/CI
+manager builds use UAPI 6 and refuse to work with this kernel. A successful
+build does not imply that root works until verified on-device.
 
 ## What's included
 
@@ -136,9 +140,10 @@ GApps packages are present:
 ```bash
 git -C kernel/google/msm-4.9/KernelSU rev-parse HEAD
 grep '^CONFIG_KSU' out/target/product/blueline/obj/KERNEL_OBJ/.config
+grep KERNEL_SU_UAPI_VERSION kernel/google/msm-4.9/KernelSU/uapi/supercall.h  # must be 5
 ```
 
-The SHA must be `d53ccccca7472d793515840f2dc96a184128fc09`; the generated
+The SHA must be `58e2a62ed633c7f4dc1cfba80c8f8dff36d69252`; the generated
 config must show both `CONFIG_KSU=y` and `CONFIG_KSU_MANUAL_HOOK=y`.
 
 Then verify these ROM packages:
