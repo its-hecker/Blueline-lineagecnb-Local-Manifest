@@ -35,7 +35,7 @@
   <project name="xbill9/android_system_vold" path="system/vold" remote="pixel3" revision="fce7dadf6510b8ac728eca0f77672daa582e2bb8" upstream="refs/heads/lineage-24.0" groups="pdk" />
   <remove-project name="LineageOS/android_system_bpf" />
   <project name="xbill9/android_system_bpf" path="system/bpf" remote="pixel3" revision="72b37ef9d9dba32ddddcd6bb62970c4cb9f42523" upstream="refs/heads/lineage-24.0" groups="pdk" />
-  <remove-project name="platform/system/zygote" />
+  <remove-project name="LineageOS/android_system_zygote" />
   <project name="xbill9/android_system_zygote" path="system/zygote" remote="pixel3" revision="d6dadb5e56c821e8dd44b13725d9de6e3085c733" upstream="refs/heads/lineage-24.0" groups="pdk" />
   <remove-project name="LineageOS/android_packages_modules_Connectivity" />
   <project name="xbill9/android_packages_modules_Connectivity" path="packages/modules/Connectivity" remote="pixel3" revision="5c298deab55ce7cfefec3b1cc9c79e9898f669e7" upstream="refs/heads/lineage-24.0" groups="pdk-cw-fs,pdk-fs" />
