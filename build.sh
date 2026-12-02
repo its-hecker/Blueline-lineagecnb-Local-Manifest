@@ -72,7 +72,7 @@ fi
 
 # Mirror the pinned KernelSU Next submodule integration from Infinity-X.
 # Do not fetch a moving branch head or install SUSFS.
-KSU_NEXT_PIN=58e2a62ed633c7f4dc1cfba80c8f8dff36d69252
+KSU_NEXT_PIN=6556868fa394ce47c2107d6beab8a69baa1cf1c3
 echo "Initializing pinned KernelSU Next submodule for Pixel 3 (no SUSFS)"
 git -C kernel/google/msm-4.9 submodule sync -- KernelSU
 git -C kernel/google/msm-4.9 submodule update --init -- KernelSU
